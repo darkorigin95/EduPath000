@@ -22,19 +22,21 @@ fun AppNavHost() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
+    val navigateTo: (String) -> Unit = { route ->
+        navController.navigate(route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     Scaffold(
         bottomBar = {
             BottomNavigationBar(
                 currentRoute = currentRoute,
-                onNavigate = { route ->
-                    navController.navigate(route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                },
+                onNavigate = navigateTo,
             )
         },
     ) { innerPadding ->
@@ -43,7 +45,12 @@ fun AppNavHost() {
             startDestination = AppRoute.Home.route,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable(AppRoute.Home.route) { HomeScreen() }
+            composable(AppRoute.Home.route) {
+                HomeScreen(
+                    onOpenCourses = { navigateTo(AppRoute.Courses.route) },
+                    onOpenProgress = { navigateTo(AppRoute.Progress.route) },
+                )
+            }
             composable(AppRoute.Courses.route) { CoursesScreen() }
             composable(AppRoute.Lessons.route) { LessonsScreen() }
             composable(AppRoute.Progress.route) { ProgressScreen() }
