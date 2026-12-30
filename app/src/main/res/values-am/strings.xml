@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ኢዱፓዝ</string>
+    <string name="nav_home">መነሻ</string>
+    <string name="nav_courses">ኮርሶች</string>
+    <string name="nav_progress">ሂደት</string>
+    <string name="nav_settings">ቅንብሮች</string>
+    <string name="home_title">እንኳን ወደ ኢዱፓዝ በደህና መጡ</string>
+    <string name="courses_title">ኮርሶች</string>
+    <string name="lessons_title">ትምህርቶች</string>
+    <string name="progress_title">የመማር ሂደት</string>
+    <string name="settings_title">ቅንብሮች</string>
+</resources>
