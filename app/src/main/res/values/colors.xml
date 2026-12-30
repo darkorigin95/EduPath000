@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="edupath_primary">#1A5FB4</color>
+    <color name="edupath_background">#F7F9FC</color>
+    <color name="edupath_dark_background">#0F172A</color>
+</resources>
